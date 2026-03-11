@@ -79,7 +79,8 @@ async fn main() -> raiosqlite::Result<()> {
 | `execute(sql, params)` | Execute SQL, return rows changed | `execute()` |
 | `execute_insert(sql, params)` | Insert and return rowid atomically | `execute_insert()` |
 | `execute_fetchall(sql, params)` | Query and fetch all rows atomically | `execute_fetchall()` |
-| `query_row(sql, params)` | Query exactly one row | — |
+| `execute_fetchone(sql, params)` | Query and fetch first row (or None) | cursor `fetchone()` |
+| `query_row(sql, params)` | Query exactly one row (error if none) | — |
 | `execute_script(sql)` | Execute multi-statement SQL | `executescript()` |
 | `execute_many(sql, params)` | Execute with multiple param sets | `executemany()` |
 

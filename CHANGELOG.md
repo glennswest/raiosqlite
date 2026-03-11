@@ -5,7 +5,7 @@
 ### Added
 - Initial release — Rust port of [aiosqlite](https://github.com/omnilib/aiosqlite)
 - `Connection` with dedicated worker thread per connection
-- Core SQL: `execute`, `execute_insert`, `execute_fetchall`, `query_row`, `execute_script`, `execute_many`
+- Core SQL: `execute`, `execute_insert`, `execute_fetchall`, `execute_fetchone`, `query_row`, `execute_script`, `execute_many`
 - `query_stream` for backpressure-aware row streaming via bounded Tokio channels
 - Transaction support: `begin`/`commit`/`rollback` + `with_transaction` helper
 - `RowData` with typed access by index and column name

@@ -111,6 +111,34 @@ async fn test_query_row() {
 }
 
 #[tokio::test]
+async fn test_execute_fetchone() {
+    let db = Connection::open_in_memory().await.unwrap();
+    db.execute_script(
+        "CREATE TABLE t (id INTEGER, name TEXT);
+         INSERT INTO t VALUES (1, 'alice');
+         INSERT INTO t VALUES (2, 'bob');",
+    )
+    .await
+    .unwrap();
+
+    let row = db
+        .execute_fetchone("SELECT name FROM t WHERE id = ?1", params![1])
+        .await
+        .unwrap();
+    assert!(row.is_some());
+    assert_eq!(row.unwrap().get::<String>(0).unwrap(), "alice");
+
+    // No match returns None.
+    let row = db
+        .execute_fetchone("SELECT name FROM t WHERE id = ?1", params![999])
+        .await
+        .unwrap();
+    assert!(row.is_none());
+
+    db.close().await.unwrap();
+}
+
+#[tokio::test]
 async fn test_query_row_not_found() {
     let db = Connection::open_in_memory().await.unwrap();
     db.execute_script("CREATE TABLE t (id INTEGER)").await.unwrap();

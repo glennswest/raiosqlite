@@ -170,7 +170,35 @@ impl Connection {
         .await
     }
 
+    /// Execute a SQL query, returning the first row or `None`.
+    ///
+    /// This is the equivalent of aiosqlite's cursor `fetchone()`. The query
+    /// and fetch happen atomically in a single worker-thread call.
+    pub async fn execute_fetchone<S: Into<String>>(
+        &self,
+        sql: S,
+        params: impl IntoParams,
+    ) -> Result<Option<RowData>> {
+        let sql = sql.into();
+        let params = params.into_param_vec();
+        self.call(move |conn| {
+            let refs: Vec<&dyn rusqlite::types::ToSql> =
+                params.iter().map(|v| v as &dyn rusqlite::types::ToSql).collect();
+            let mut stmt = conn.prepare(&sql)?;
+            let col_count = stmt.column_count();
+            let mut rows = stmt.query(refs.as_slice())?;
+            match rows.next()? {
+                Some(row) => Ok(Some(RowData::from_row(row, col_count)?)),
+                None => Ok(None),
+            }
+        })
+        .await
+    }
+
     /// Execute a SQL query, returning exactly one row.
+    ///
+    /// Returns an error if the query returns zero rows. Use `execute_fetchone`
+    /// if you want an `Option` instead.
     pub async fn query_row<S: Into<String>>(
         &self,
         sql: S,
