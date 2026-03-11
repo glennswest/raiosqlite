@@ -1,0 +1,19 @@
+[package]
+name = "raiosqlite"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Async SQLite for Rust — inspired by Python's aiosqlite. Bridges synchronous SQLite to async Tokio via a dedicated worker thread."
+license = "MIT"
+repository = "https://github.com/gwesterhof/raiosqlite"
+keywords = ["sqlite", "async", "tokio", "database"]
+categories = ["database", "asynchronous"]
+
+[dependencies]
+rusqlite = { version = "0.34", features = ["bundled", "backup", "functions"] }
+tokio = { version = "1", features = ["sync", "rt", "macros"] }
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tempfile = "3"
