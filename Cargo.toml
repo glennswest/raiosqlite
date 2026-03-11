@@ -5,7 +5,7 @@ edition = "2021"
 rust-version = "1.75"
 description = "Async SQLite for Rust — inspired by Python's aiosqlite. Bridges synchronous SQLite to async Tokio via a dedicated worker thread."
 license = "MIT"
-repository = "https://github.com/gwesterhof/raiosqlite"
+repository = "https://github.com/glennswest/raiosqlite"
 keywords = ["sqlite", "async", "tokio", "database"]
 categories = ["database", "asynchronous"]
 
